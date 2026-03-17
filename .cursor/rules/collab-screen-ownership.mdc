@@ -1,0 +1,39 @@
+---
+description: Simple 2-dev workflow: one screen per file, avoid conflicts
+alwaysApply: true
+---
+
+# TaskHive collaboration rules (avoid git conflicts)
+
+## Core rule: never edit the same screen file
+
+- Each developer **owns separate screen files** under `lib/screens/`.
+- If a screen is owned by someone else, **do not edit that file**. Instead, coordinate and ask them to make the change.
+
+## Shared files (treat as read-only)
+
+- `lib/main.dart` is the shared entry point. Set it up together, then **avoid editing it** except for agreed wiring (routes / initial screen).
+
+## Folder structure (keep flat)
+
+```
+lib/
+├── main.dart
+├── screens/
+│   ├── login_screen.dart
+│   ├── register_screen.dart
+│   ├── task_list_screen.dart
+│   ├── home_screen.dart
+│   ├── create_task_screen.dart
+│   └── task_detail_screen.dart
+└── services/
+    └── firebase_service.dart
+```
+
+## Working agreement
+
+- Keep **one file per screen** (no deep nesting).
+- Prefer putting UI + screen-level state inside that screen file.
+- Run `flutter analyze` before pushing.
+- Each session: `git pull` first, then work, then `git add/commit/push`.
+
